@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>valentine 💖</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: pink;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .box {
+      text-align: center;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      z-index: 1;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 10px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background: #ccc;
+      position: absolute;
+    }
+
+    .message {
+      font-size: 22px;
+      color: #ff4d6d;
+      display: none;
+      animation: pop 0.6s ease;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0); }
+      80% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      animation: floatUp 2s ease forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-150px);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h1 id="question">will you be my valentine? 💕</h1>
+    <button id="yes" onclick="yesClick()">yes 💖</button>
+    <button id="no" onmouseover="moveNo()">no 😅</button>
+    <div class="message" id="msg">yayyy!! 💘 happy valentine 💕</div>
+  </div>
+
+  <script>
+    function yesClick() {
+      document.getElementById("question").style.display = "none";
+      document.getElementById("yes").style.display = "none";
+      document.getElementById("no").style.display = "none";
+
+      let msg = document.getElementById("msg");
+      msg.style.display = "block";
+
+      for (let i = 0; i < 15; i++) {
+        createHeart();
+      }
+    }
+
+    function createHeart() {
+      let heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.top = window.innerHeight + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 2000);
+    }
+
+    function moveNo() {
+      let x = Math.random() * (window.innerWidth - 100);
+      let y = Math.random() * (window.innerHeight - 50);
+      let noBtn = document.getElementById("no");
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+  </script>
+
+</body>
+</html>
